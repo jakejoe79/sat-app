@@ -215,7 +215,7 @@ This document contains the complete implementation plan for Phase 3 Advanced Fea
 
 ### Feature Area 4: Strategy Engine
 
-- [x] 11. Implement Hi-Lo card counter
+- [-] 11. Implement Hi-Lo card counter
   - Create `frontend/src/strategy/hiLoCounter.ts` with `HiLoCounter` class
   - Implement `addCard()` method (increment for 2-6, decrement for 10-A, no change for 7-9)
   - Implement `getRunningCount()` to return current running count

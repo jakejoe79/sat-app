@@ -1,56 +1,48 @@
 /**
  * Hi-Lo Card Counter
- * Implements the Hi-Lo card counting system for blackjack
- * 
- * Card values:
- * 2-6: +1 (low cards favor player)
- * 7-9: 0 (neutral)
- * 10-A: -1 (high cards favor dealer)
+ * Implements the Hi-Lo counting system for blackjack
+ * - Low cards (2-6): +1
+ * - Neutral cards (7-9): 0
+ * - High cards (10-A): -1
  */
 
-export interface CounterState {
+export interface CountStatus {
   runningCount: number;
-  cardsSeen: number;
-  decksRemaining: number;
   trueCount: number;
+  decksRemaining: number;
+  advantage: 'player' | 'dealer' | 'neutral';
 }
 
 export class HiLoCounter {
   private runningCount: number = 0;
   private cardsSeen: number = 0;
-  private totalDecks: number = 8;
-  private cardsPerDeck: number = 52;
+  private totalDecks: number = 6; // Standard shoe
 
-  constructor(totalDecks: number = 8) {
+  constructor(totalDecks: number = 6) {
     this.totalDecks = totalDecks;
   }
 
   /**
-   * Get Hi-Lo value for a card
-   * Returns +1 for 2-6, 0 for 7-9, -1 for 10-A
+   * Set state from stored values (for restoration)
    */
-  private getCardValue(rank: string): number {
-    const r = rank.toUpperCase();
-    if (['2', '3', '4', '5', '6'].includes(r)) return 1;
-    if (['7', '8', '9'].includes(r)) return 0;
-    if (['10', 'J', 'Q', 'K', 'A'].includes(r)) return -1;
-    return 0;
+  setState(state: { runningCount: number; cardsSeen: number; decksRemaining?: number; trueCount?: number }): void {
+    this.runningCount = state.runningCount;
+    this.cardsSeen = state.cardsSeen;
   }
 
   /**
    * Add a card to the count
+   * @param rank Card rank (2-11, where 11 is Ace)
    */
-  addCard(rank: string): void {
-    const value = this.getCardValue(rank);
-    this.runningCount += value;
-    this.cardsSeen += 1;
-  }
-
-  /**
-   * Add multiple cards at once
-   */
-  addCards(ranks: string[]): void {
-    ranks.forEach((rank) => this.addCard(rank));
+  addCard(rank: number): void {
+    if (rank >= 2 && rank <= 6) {
+      this.runningCount++;
+    } else if (rank >= 10 || rank === 1) {
+      // 10, J, Q, K, A
+      this.runningCount--;
+    }
+    // 7, 8, 9 don't affect count
+    this.cardsSeen++;
   }
 
   /**
@@ -61,48 +53,41 @@ export class HiLoCounter {
   }
 
   /**
-   * Get number of cards seen
-   */
-  getCardsSeen(): number {
-    return this.cardsSeen;
-  }
-
-  /**
-   * Calculate decks remaining
-   */
-  getDecksRemaining(): number {
-    const cardsRemaining = this.totalDecks * this.cardsPerDeck - this.cardsSeen;
-    return Math.max(0.5, cardsRemaining / this.cardsPerDeck);
-  }
-
-  /**
    * Calculate true count (running count / decks remaining)
-   * True count is more accurate than running count for betting decisions
    */
   getTrueCount(): number {
     const decksRemaining = this.getDecksRemaining();
     if (decksRemaining <= 0) return 0;
-    return Math.round((this.runningCount / decksRemaining) * 100) / 100;
+    return this.runningCount / decksRemaining;
   }
 
   /**
-   * Get count status indicator
-   * Returns: 'player' (positive), 'neutral' (near 0), or 'dealer' (negative)
+   * Get estimated decks remaining
    */
-  getCountStatus(): 'player' | 'neutral' | 'dealer' {
-    const trueCount = this.getTrueCount();
-    if (trueCount > 0.5) return 'player';
-    if (trueCount < -0.5) return 'dealer';
-    return 'neutral';
+  getDecksRemaining(): number {
+    const cardsRemaining = this.totalDecks * 52 - this.cardsSeen;
+    return Math.max(0.5, cardsRemaining / 52);
   }
 
   /**
-   * Get player advantage percentage based on true count
-   * Approximation: each +1 true count ≈ +0.5% player advantage
+   * Get count status with advantage indicator
    */
-  getPlayerAdvantage(): number {
+  getCountStatus(): CountStatus {
     const trueCount = this.getTrueCount();
-    return trueCount * 0.5;
+    let advantage: 'player' | 'dealer' | 'neutral' = 'neutral';
+
+    if (trueCount > 1) {
+      advantage = 'player';
+    } else if (trueCount < -1) {
+      advantage = 'dealer';
+    }
+
+    return {
+      runningCount: this.runningCount,
+      trueCount,
+      decksRemaining: this.getDecksRemaining(),
+      advantage,
+    };
   }
 
   /**
@@ -114,44 +99,9 @@ export class HiLoCounter {
   }
 
   /**
-   * Get full counter state
-   */
-  getState(): CounterState {
-    return {
-      runningCount: this.runningCount,
-      cardsSeen: this.cardsSeen,
-      decksRemaining: this.getDecksRemaining(),
-      trueCount: this.getTrueCount(),
-    };
-  }
-
-  /**
-   * Restore counter from saved state
-   */
-  setState(state: CounterState): void {
-    this.runningCount = state.runningCount;
-    this.cardsSeen = state.cardsSeen;
-  }
-
-  /**
    * Get penetration percentage (cards dealt / total cards)
    */
   getPenetration(): number {
-    const totalCards = this.totalDecks * this.cardsPerDeck;
-    return (this.cardsSeen / totalCards) * 100;
+    return (this.cardsSeen / (this.totalDecks * 52)) * 100;
   }
-
-  /**
-   * Check if shoe should be reshuffled (typically at 75% penetration)
-   */
-  shouldReshuffle(penetrationThreshold: number = 75): boolean {
-    return this.getPenetration() >= penetrationThreshold;
-  }
-}
-
-/**
- * Create a Hi-Lo counter instance
- */
-export function createHiLoCounter(totalDecks: number = 8): HiLoCounter {
-  return new HiLoCounter(totalDecks);
 }
