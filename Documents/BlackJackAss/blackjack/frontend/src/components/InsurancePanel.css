@@ -1,0 +1,353 @@
+/* InsurancePanel.css - Insurance offer modal styling */
+
+.insurance-panel-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.insurance-panel {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border: 2px solid #ffd700;
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 215, 0, 0.3);
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.insurance-header {
+  text-align: center;
+  margin-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+  padding-bottom: 16px;
+}
+
+.insurance-header h3 {
+  margin: 0 0 8px 0;
+  font-size: 24px;
+  color: #ffd700;
+  font-weight: 600;
+}
+
+.insurance-header .dealer-info {
+  margin: 0;
+  color: #a0a0a0;
+  font-size: 14px;
+}
+
+.insurance-content {
+  margin-bottom: 24px;
+}
+
+/* Offer Details */
+.offer-details {
+  background-color: rgba(255, 215, 0, 0.05);
+  border-left: 3px solid #ffd700;
+  padding: 16px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.detail-row:last-child {
+  margin-bottom: 0;
+}
+
+.detail-row label {
+  color: #a0a0a0;
+  font-weight: 500;
+}
+
+.detail-row .value {
+  color: #ffd700;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.detail-row .value.insufficient {
+  color: #ff6b6b;
+}
+
+/* Amount Selector */
+.amount-selector {
+  margin-bottom: 20px;
+}
+
+.amount-selector label {
+  display: block;
+  color: #e0e0e0;
+  font-weight: 500;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.amount-input-group {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.amount-slider {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, #ff6b6b, #ffd700);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.amount-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffd700;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(255, 215, 0, 0.4);
+  transition: all 0.2s ease;
+}
+
+.amount-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 4px 12px rgba(255, 215, 0, 0.6);
+}
+
+.amount-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffd700;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 8px rgba(255, 215, 0, 0.4);
+  transition: all 0.2s ease;
+}
+
+.amount-slider::-moz-range-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 4px 12px rgba(255, 215, 0, 0.6);
+}
+
+.amount-input {
+  width: 100px;
+  padding: 8px 12px;
+  background-color: rgba(255, 215, 0, 0.1);
+  border: 1px solid #ffd700;
+  border-radius: 6px;
+  color: #ffd700;
+  font-weight: 600;
+  text-align: center;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.amount-input:focus {
+  outline: none;
+  background-color: rgba(255, 215, 0, 0.15);
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.3);
+}
+
+.amount-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Payout Info */
+.payout-info {
+  background-color: rgba(255, 215, 0, 0.08);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  border-radius: 6px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.payout-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: #e0e0e0;
+}
+
+.payout-row:last-of-type {
+  margin-bottom: 0;
+}
+
+.payout-row.highlight {
+  background-color: rgba(255, 215, 0, 0.1);
+  padding: 8px 12px;
+  border-radius: 4px;
+  margin: 12px -16px -12px -16px;
+  padding: 12px 16px;
+  color: #ffd700;
+  font-weight: 600;
+}
+
+.payout-row .amount {
+  color: #ffd700;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.payout-explanation {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 215, 0, 0.2);
+  color: #a0a0a0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Error Message */
+.error-message {
+  background-color: rgba(255, 107, 107, 0.1);
+  border: 1px solid #ff6b6b;
+  border-radius: 6px;
+  padding: 12px;
+  color: #ff6b6b;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+/* Action Buttons */
+.insurance-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-decline {
+  background-color: rgba(255, 215, 0, 0.1);
+  color: #ffd700;
+  border: 1px solid #ffd700;
+}
+
+.btn-decline:hover:not(:disabled) {
+  background-color: rgba(255, 215, 0, 0.2);
+  box-shadow: 0 4px 12px rgba(255, 215, 0, 0.2);
+}
+
+.btn-accept {
+  background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+  color: #1a1a2e;
+  border: none;
+}
+
+.btn-accept:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(255, 215, 0, 0.4);
+}
+
+.btn-accept:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .insurance-panel {
+    padding: 16px;
+    max-width: 95%;
+  }
+
+  .insurance-header h3 {
+    font-size: 20px;
+  }
+
+  .amount-input-group {
+    flex-direction: column;
+  }
+
+  .amount-slider {
+    width: 100%;
+  }
+
+  .amount-input {
+    width: 100%;
+  }
+
+  .insurance-actions {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .insurance-panel-overlay,
+  .insurance-panel,
+  .amount-slider::-webkit-slider-thumb,
+  .amount-slider::-moz-range-thumb,
+  .btn {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Focus Styles for Keyboard Navigation */
+.amount-slider:focus,
+.amount-input:focus,
+.btn:focus {
+  outline: 2px solid #ffd700;
+  outline-offset: 2px;
+}

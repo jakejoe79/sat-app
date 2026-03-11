@@ -1,0 +1,247 @@
+/* SurrenderButton.css - Surrender button styling */
+
+.surrender-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff8787 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+}
+
+.surrender-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(255, 107, 107, 0.4);
+}
+
+.surrender-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.surrender-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.surrender-icon {
+  font-size: 16px;
+}
+
+.surrender-text {
+  font-weight: 600;
+}
+
+/* Confirmation Overlay */
+.surrender-confirmation-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1001;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.surrender-confirmation {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border: 2px solid #ff6b6b;
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 107, 107, 0.3);
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.confirmation-header {
+  text-align: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 107, 107, 0.3);
+  padding-bottom: 16px;
+}
+
+.confirmation-header h4 {
+  margin: 0;
+  font-size: 20px;
+  color: #ff6b6b;
+  font-weight: 600;
+}
+
+.confirmation-content {
+  margin-bottom: 24px;
+}
+
+.confirmation-message {
+  margin: 0 0 16px 0;
+  color: #e0e0e0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Surrender Details */
+.surrender-details {
+  background-color: rgba(255, 107, 107, 0.08);
+  border: 1px solid rgba(255, 107, 107, 0.2);
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: #e0e0e0;
+}
+
+.detail-row:last-child {
+  margin-bottom: 0;
+}
+
+.detail-row.highlight {
+  background-color: rgba(255, 107, 107, 0.1);
+  padding: 8px 12px;
+  border-radius: 4px;
+  margin: 12px -16px -12px -16px;
+  padding: 12px 16px;
+  color: #ff8787;
+  font-weight: 600;
+}
+
+.detail-row .amount {
+  color: #ff8787;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+/* Error Message */
+.error-message {
+  background-color: rgba(255, 107, 107, 0.15);
+  border: 1px solid #ff6b6b;
+  border-radius: 6px;
+  padding: 12px;
+  color: #ff6b6b;
+  font-size: 13px;
+  margin-top: 16px;
+}
+
+/* Confirmation Actions */
+.confirmation-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-cancel {
+  background-color: rgba(255, 107, 107, 0.1);
+  color: #ff8787;
+  border: 1px solid #ff8787;
+}
+
+.btn-cancel:hover:not(:disabled) {
+  background-color: rgba(255, 107, 107, 0.2);
+  box-shadow: 0 4px 12px rgba(255, 107, 107, 0.2);
+}
+
+.btn-confirm {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff8787 100%);
+  color: white;
+  border: none;
+}
+
+.btn-confirm:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(255, 107, 107, 0.4);
+}
+
+.btn-confirm:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .surrender-confirmation {
+    padding: 16px;
+    max-width: 95%;
+  }
+
+  .confirmation-header h4 {
+    font-size: 18px;
+  }
+
+  .confirmation-actions {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .surrender-confirmation-overlay,
+  .surrender-confirmation,
+  .surrender-button {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Focus Styles for Keyboard Navigation */
+.surrender-button:focus,
+.btn:focus {
+  outline: 2px solid #ff8787;
+  outline-offset: 2px;
+}

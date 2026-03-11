@@ -63,9 +63,11 @@ cat $logPath
 - `$env:TEMP\phase2_staging_preflight.log`
 
 ### Notes
-- **Health endpoint**: `/health` (not `/api/health`) — confirmed via curl
-- **OpenAPI docs**: `/openapi.json` exists and contains Phase 2 routes
-- **Phase 2 routes**: Confirmed in OpenAPI spec (`/api/phase2/sessions/{id}/simulate_round`, `/api/phase2/sessions/{id}/simulate`)
+- **Health endpoint**: `/health` (not `/api/health`) — confirmed via curl ✅
+- **Deployment method**: Direct Uvicorn (Windows native, not Docker Compose)
+- **OpenAPI docs**: `/openapi.json` exists and contains Phase 2 routes ✅
+- **Phase 2 routes**: Confirmed in OpenAPI spec (`/api/phase2/sessions/{id}/simulate_round`, `/api/phase2/sessions/{id}/simulate`) ✅
+- **Gate 0 Status**: ✅ PASS (see GATE_0_PREFLIGHT_RESULTS.md)
 
 ---
 
